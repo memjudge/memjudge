@@ -37,4 +37,12 @@ the precision of ~200 examples (roughly ±3 points); it should be tightened if t
 calibration set grows. The cross-check costs about one extra judge call per sampled
 question per run. When the season-1 judge is chosen, the outcome is appended below.
 
-**Outcome.** _Pending calibration._
+**Outcome (2026-11-27).** Three candidates judged 200 hand-labelled examples with judge
+prompt v3: Claude Sonnet 5.5 (86.5% agreement, 0 of 78 false accepts), GPT-6 Sol (85.5%,
+5 of 78) and GPT-6 Luna (83.0%, 5 of 78). Sonnet 5.5 has the highest agreement, and no
+other candidate is tied: GPT-6 Sol's false-accept rate is 6.4 points higher. Claude
+Sonnet 5.5 is the Season 1 judge. The tie-break was not needed. Full table and files:
+[Season 1 judge calibration](../calibration/season-1.md).
+
+Since this decision was written, Recalld has moved from Gemini to GPT-6 Luna. The
+affiliated family for rule 3 is therefore now OpenAI's GPT-6, not Gemini.

@@ -6,6 +6,8 @@ Labels file (JSON lines), one judged example per line::
      "context": "...", "label": "incorrect", "tags": ["plausible-wrong"]}
 
 ``kind`` is standard | abstention | knowledge_update; ``label`` is correct | incorrect.
+Optional: ``asked_at`` (ISO date-time, shown to the judge as in a real run) and
+``distractor_answer`` (abstention questions).
 Tag adversarial examples (on-topic but wrong value, vague, contradictory) so their
 false-accept rate is reported separately: a lenient judge is the most common way
 memory benchmarks overstate accuracy.
@@ -17,6 +19,7 @@ import json
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -33,6 +36,7 @@ class LabelledExample(BaseModel):
     gold_answer: str
     kind: QuestionKind = QuestionKind.STANDARD
     distractor_answer: str | None = None
+    asked_at: datetime | None = None
     context: str
     label: bool
     tags: list[str] = []
@@ -85,6 +89,7 @@ def calibrate(
             category="calibration",
             kind=ex.kind,
             distractor_answer=ex.distractor_answer,
+            asked_at=ex.asked_at,
         )
         return judge(client, prompt, q, ex.context)
 

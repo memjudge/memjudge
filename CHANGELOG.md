@@ -6,7 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Season 1 judge calibration: the table, the 200 labelled examples and the full report are
+  in `docs/calibration/`. The outcome is recorded in ADR 0008.
+
 ### Fixed
+- `calibrate` passes each example's `asked_at` to the judge, as a real run does.
+- `run --reuse-ingestion` accepts runs made before Top 10 / Top 30 results.
 - `zep/graphiti` runs its fact and entity searches at the same time, as an app would, so
   retrieval latency is no longer the sum of the two. Accuracy is unchanged.
 
