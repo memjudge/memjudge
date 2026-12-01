@@ -14,6 +14,8 @@ from pathlib import Path
 import httpx
 import pytest
 import respx
+from click.testing import Result
+from pydantic import ValidationError
 from typer.testing import CliRunner
 
 import memjudge.judge.setup as setup
@@ -154,3 +156,49 @@ def test_reuse_is_refused_for_in_process_connectors(
         ],
     )  # fmt: skip
     assert res.exit_code != 0 and "in-process" in res.output
+
+
+def _reuse(tiny_path: Path, out: Path, env_file: Path, first: Path) -> Result:
+    return runner.invoke(
+        cli.app,
+        [
+            "run", "--dataset", str(tiny_path), "--connector", "recalld/cloud",
+            "--judge", "openai:x", "--out", str(out), "--env-file", str(env_file),
+            "--no-report", "--reuse-ingestion", str(first),
+        ],
+    )  # fmt: skip
+
+
+@respx.mock
+def test_reuse_accepts_a_run_from_before_top10_top30(
+    tiny_path: Path, tmp_path: Path, env_file: Path
+) -> None:
+    _mock_recalld()
+    first = _run(tiny_path, tmp_path / "first", env_file, "--keep-data")
+    # Before ADR 0018 a result held one set of metrics, not one per result size.
+    old = json.loads((first / "result.json").read_text("utf-8"))
+    old["metrics"] = old["metrics"]["top30"]
+    (first / "result.json").write_text(json.dumps(old), encoding="utf-8")
+    with pytest.raises(ValidationError):
+        RunResult.model_validate(old)
+
+    res = _reuse(tiny_path, tmp_path / "second", env_file, first)
+    assert res.exit_code == 0, res.output
+    (second,) = [d for d in (tmp_path / "second").iterdir() if d.is_dir()]
+    result = RunResult.model_validate_json((second / "result.json").read_text("utf-8"))
+    assert result.reused_ingestion is not None
+    assert result.reused_ingestion.run_id == old["run_id"]
+
+
+@respx.mock
+def test_reuse_is_refused_when_result_json_is_not_a_run_result(
+    tiny_path: Path, tmp_path: Path, env_file: Path
+) -> None:
+    _mock_recalld()
+    first = _run(tiny_path, tmp_path / "first", env_file, "--keep-data")
+    old = json.loads((first / "result.json").read_text("utf-8"))
+    del old["dataset"]
+    (first / "result.json").write_text(json.dumps(old), encoding="utf-8")
+
+    res = _reuse(tiny_path, tmp_path / "second", env_file, first)
+    assert res.exit_code != 0 and "not a MemJudge run result" in res.output
