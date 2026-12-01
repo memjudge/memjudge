@@ -94,7 +94,7 @@ The report gives agreement, false-accept rate, false-reject rate (overall and pe
 cost for each candidate. The selection rule, including the tie margin and the
 conflict-of-interest tie-break, is fixed in
 [ADR 0008](decisions/0008-judge-selection-and-cross-check.md). The full calibration table
-is published with the season.
+is published with the season: [Season 1](calibration/season-1.md).
 
 ## Cross-judge check
 

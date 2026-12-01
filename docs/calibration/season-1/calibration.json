@@ -1,0 +1,668 @@
+{
+  "prompt_hash": "sha256:ce6d9750331c79d1bb3a0737109c458fef4ba9fd8cf929c75c1c1cf9407a4b78",
+  "judges": [
+    {
+      "judge": "anthropic:claude-sonnet-5-5",
+      "effort": "medium",
+      "examples": 200,
+      "judged": 200,
+      "errors": 0,
+      "agreement": 0.865,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.22131147540983606,
+      "input_tokens": 521417,
+      "output_tokens": 29837,
+      "cost_usd": 1.341204,
+      "by_tag": {
+        "adversarial": {
+          "n": 42,
+          "agreement": 0.8809523809523809,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.16666666666666666
+        },
+        "disputed": {
+          "n": 20,
+          "agreement": 0.9,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.14285714285714285
+        },
+        "long-context": {
+          "n": 81,
+          "agreement": 0.8148148148148148,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.2542372881355932
+        },
+        "mem0": {
+          "n": 22,
+          "agreement": 0.8181818181818182,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.3076923076923077
+        },
+        "multi-hop": {
+          "n": 43,
+          "agreement": 0.7674418604651163,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.3448275862068966
+        },
+        "open-domain": {
+          "n": 24,
+          "agreement": 0.7916666666666666,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.35714285714285715
+        },
+        "plausible-wrong": {
+          "n": 18,
+          "agreement": 1.0,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": null
+        },
+        "single-hop": {
+          "n": 56,
+          "agreement": 0.9642857142857143,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.07142857142857142
+        },
+        "temporal": {
+          "n": 35,
+          "agreement": 0.8571428571428571,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.23809523809523808
+        }
+      },
+      "disagreements": [
+        {
+          "id": "cal-092",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-072",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-093",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-094",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-159",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-147",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-114",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-110",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-153",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-151",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-095",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-011",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-119",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-177",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-074",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-167",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-069",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-118",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-012",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-071",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-170",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-104",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-052",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-164",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-075",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-068",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-123",
+          "label": "correct",
+          "judge": "incorrect"
+        }
+      ]
+    },
+    {
+      "judge": "openai:gpt-6-sol",
+      "effort": "medium",
+      "examples": 200,
+      "judged": 200,
+      "errors": 0,
+      "agreement": 0.855,
+      "false_accept_rate": 0.0641025641025641,
+      "false_reject_rate": 0.19672131147540983,
+      "input_tokens": 361423,
+      "output_tokens": 20534,
+      "cost_usd": 0.928186,
+      "by_tag": {
+        "adversarial": {
+          "n": 42,
+          "agreement": 0.9285714285714286,
+          "false_accept_rate": 0.25,
+          "false_reject_rate": 0.0
+        },
+        "disputed": {
+          "n": 20,
+          "agreement": 0.85,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.21428571428571427
+        },
+        "long-context": {
+          "n": 81,
+          "agreement": 0.7901234567901234,
+          "false_accept_rate": 0.18181818181818182,
+          "false_reject_rate": 0.22033898305084745
+        },
+        "mem0": {
+          "n": 22,
+          "agreement": 0.8181818181818182,
+          "false_accept_rate": 0.1111111111111111,
+          "false_reject_rate": 0.23076923076923078
+        },
+        "multi-hop": {
+          "n": 43,
+          "agreement": 0.813953488372093,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.27586206896551724
+        },
+        "open-domain": {
+          "n": 24,
+          "agreement": 0.7083333333333334,
+          "false_accept_rate": 0.1,
+          "false_reject_rate": 0.42857142857142855
+        },
+        "plausible-wrong": {
+          "n": 18,
+          "agreement": 1.0,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": null
+        },
+        "single-hop": {
+          "n": 56,
+          "agreement": 0.9107142857142857,
+          "false_accept_rate": 0.03571428571428571,
+          "false_reject_rate": 0.14285714285714285
+        },
+        "temporal": {
+          "n": 35,
+          "agreement": 0.8285714285714286,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.2857142857142857
+        }
+      },
+      "disagreements": [
+        {
+          "id": "cal-092",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-072",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-182",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-093",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-094",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-158",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-050",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-114",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-110",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-109",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-095",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-010",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-157",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-119",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-177",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-043",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-074",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-069",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-001",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-118",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-048",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-150",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-081",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-012",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-170",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-104",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-052",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-164",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-075",
+          "label": "correct",
+          "judge": "incorrect"
+        }
+      ]
+    },
+    {
+      "judge": "openai:gpt-6-luna",
+      "effort": "medium",
+      "examples": 200,
+      "judged": 200,
+      "errors": 0,
+      "agreement": 0.83,
+      "false_accept_rate": 0.0641025641025641,
+      "false_reject_rate": 0.23770491803278687,
+      "input_tokens": 361423,
+      "output_tokens": 36069,
+      "cost_usd": 0.054176800000000004,
+      "by_tag": {
+        "adversarial": {
+          "n": 42,
+          "agreement": 0.8809523809523809,
+          "false_accept_rate": 0.25,
+          "false_reject_rate": 0.06666666666666667
+        },
+        "disputed": {
+          "n": 20,
+          "agreement": 0.85,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.21428571428571427
+        },
+        "long-context": {
+          "n": 81,
+          "agreement": 0.7654320987654321,
+          "false_accept_rate": 0.13636363636363635,
+          "false_reject_rate": 0.2711864406779661
+        },
+        "mem0": {
+          "n": 22,
+          "agreement": 0.8181818181818182,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.3076923076923077
+        },
+        "multi-hop": {
+          "n": 43,
+          "agreement": 0.7441860465116279,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.3793103448275862
+        },
+        "open-domain": {
+          "n": 24,
+          "agreement": 0.7083333333333334,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.5
+        },
+        "plausible-wrong": {
+          "n": 18,
+          "agreement": 0.9444444444444444,
+          "false_accept_rate": 0.05555555555555555,
+          "false_reject_rate": null
+        },
+        "single-hop": {
+          "n": 56,
+          "agreement": 0.9107142857142857,
+          "false_accept_rate": 0.07142857142857142,
+          "false_reject_rate": 0.10714285714285714
+        },
+        "temporal": {
+          "n": 35,
+          "agreement": 0.8285714285714286,
+          "false_accept_rate": 0.0,
+          "false_reject_rate": 0.2857142857142857
+        }
+      },
+      "disagreements": [
+        {
+          "id": "cal-092",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-072",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-093",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-105",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-190",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-094",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-158",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-050",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-148",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-114",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-110",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-153",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-109",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-151",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-095",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-010",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-099",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-157",
+          "label": "incorrect",
+          "judge": "correct"
+        },
+        {
+          "id": "cal-119",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-177",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-043",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-074",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-167",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-069",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-001",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-118",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-012",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-071",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-170",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-104",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-052",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-164",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-075",
+          "label": "correct",
+          "judge": "incorrect"
+        },
+        {
+          "id": "cal-068",
+          "label": "correct",
+          "judge": "incorrect"
+        }
+      ]
+    }
+  ]
+}

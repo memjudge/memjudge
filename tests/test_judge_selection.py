@@ -10,7 +10,10 @@ from typer.testing import CliRunner
 
 import memjudge.judge.setup as setup
 from memjudge import cli
+from memjudge.calibration import LabelledExample, calibrate
 from memjudge.crosscheck import sample_records
+from memjudge.judge.client import Completion
+from memjudge.judge.judge import load_prompt
 from memjudge.records import QuestionRecord
 from tests.conftest import FakeCompleter, fake_judge_setup
 
@@ -100,3 +103,20 @@ def test_crosscheck_reports_disagreement(
     assert check["accuracy_original"] > 0
     assert check["disagreement_rate"] == check["accuracy_original"]
     assert check["accuracy_delta"] == -check["accuracy_original"]
+
+
+def test_calibrate_shows_the_judge_when_the_question_was_asked() -> None:
+    class Recording(FakeCompleter):
+        def __init__(self) -> None:
+            super().__init__()
+            self.users: list[str] = []
+
+        def complete(self, system: str, user: str) -> Completion:
+            self.users.append(user)
+            return super().complete(system, user)
+
+    client = Recording()
+    line = json.dumps({**LABELS[0], "asked_at": "2026-03-04T10:00:00"})
+    calibrate([LabelledExample.from_line(line)], client, load_prompt())
+    (user,) = client.users
+    assert "Question asked at: 2026-03-04 10:00:00" in user

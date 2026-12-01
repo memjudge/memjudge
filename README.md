@@ -26,6 +26,10 @@ Built and maintained by the founder of Recalld, a memory system — disclosed he
 every Recalld run. See [docs/scoring.md](https://github.com/memjudge/memjudge/blob/main/docs/scoring.md)
 for exactly how results are computed.
 
+The reasoning behind the design, the Season 1 judge calibration and a worked example are in
+the paper [MemJudge: Measuring What a Memory System Returns](https://doi.org/10.5281/zenodo.24697247)
+([data](https://doi.org/10.5281/zenodo.24697744)).
+
 ## Quick start
 
 ```bash

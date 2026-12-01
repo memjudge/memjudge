@@ -358,19 +358,29 @@ def _reused_ingestion(
     if not meta_path.exists() or not result_path.exists():
         raise fail("not a finished run folder (resume it first)")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    old = RunResult.model_validate_json(result_path.read_text(encoding="utf-8"))
+    # Read only the fields checked below: runs from before Top 10 / Top 30 (ADR 0018) have
+    # older metrics that the current RunResult no longer accepts, but their data is reusable.
+    try:
+        old = json.loads(result_path.read_text(encoding="utf-8"))
+        old_connector = old["connector"]
+        old_id, old_code_hash = old_connector["id"], old_connector["code_hash"]
+        old_endpoint = old_connector.get("endpoint")
+        old_dataset_hash, old_run_id = old["dataset"]["hash"], old["run_id"]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise fail(f"{RESULT_FILE} is not a MemJudge run result") from None
     if meta.get("reuse_ingestion_from"):
         raise fail("it reused data itself; point at the run that ingested it")
     if not meta.get("keep_data"):
         raise fail("it deleted its data when it finished; run it again with --keep-data")
     if meta.get("data_deleted"):
         raise fail("its data was deleted with `memjudge cleanup`")
-    if old.connector.id != conn.spec.id:
-        raise fail(f"it used connector {old.connector.id}, not {conn.spec.id}")
-    if old.dataset.hash != loaded.hash:
+    endpoint = public_url(instance.endpoint)
+    if old_id != conn.spec.id:
+        raise fail(f"it used connector {old_id}, not {conn.spec.id}")
+    if old_dataset_hash != loaded.hash:
         raise fail("it used a different dataset version")
-    if old.connector.endpoint != public_url(instance.endpoint):
-        raise fail(f"its data is at {old.connector.endpoint}, not {public_url(instance.endpoint)}")
+    if old_endpoint != endpoint:
+        raise fail(f"its data is at {old_endpoint}, not {endpoint}")
     records = latest_by(
         read_jsonl(old_dir / CONVERSATIONS_FILE, ConversationRecord), "conversation_id"
     )
@@ -388,8 +398,8 @@ def _reused_ingestion(
         else None
     )
     return ReusedIngestion(
-        run_id=old.run_id,
-        connector_code_hash=old.connector.code_hash,
+        run_id=old_run_id,
+        connector_code_hash=old_code_hash,
         records=records,
         batch=batch,
     )
