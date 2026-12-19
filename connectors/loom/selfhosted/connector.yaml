@@ -1,0 +1,14 @@
+id: loom/selfhosted
+target: ClickHouse Loom (self-hosted HTTP memory server, v1 API)
+author: Mohammad Lareb Zafar
+label: vendor-maintained
+sdk: null
+required_keys: []
+allowed_domains: [localhost, 127.0.0.1]
+settings:
+  base_url: http://127.0.0.1:8080
+  org: memjudge
+  agent: memjudge
+  user_id: memjudge
+  search_mode: hybrid
+  timeout_s: 60.0

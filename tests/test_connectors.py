@@ -989,3 +989,57 @@ def test_live_graphiti_smoke() -> None:  # pragma: no cover - needs network, a k
         c.reset("memjudge-smoke")
     finally:
         c.close()
+
+
+def test_loom_selfhosted_contract() -> None:
+    import httpx
+
+    store: dict[str, list[dict[str, Any]]] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        body = json.loads(request.content.decode("utf-8")) if request.content else {}
+        if path == "/v1/memory.clear":
+            store.pop(body["namespace"], None)
+            return httpx.Response(200, json={"cleared": True})
+        if path == "/v1/memory.set":
+            store.setdefault(body["namespace"], []).append(body)
+            return httpx.Response(200, json={"memory_key": body["memory_key"]})
+        if path == "/v1/memory.search":
+            ns = body["namespace"]
+            terms = {w.lower().strip("?.,!") for w in body["query"].split() if len(w) > 2}
+            hits = []
+            for row in store.get(ns, []):
+                val = str(row["value"])
+                if any(t in val.lower() for t in terms):
+                    hits.append(
+                        {
+                            "memory_key": row["memory_key"],
+                            "content_excerpt": val,
+                            "distance": 0.15,
+                            "tags": row.get("tags", []),
+                        }
+                    )
+            return httpx.Response(200, json={"results": hits[: body["top_k"]]})
+        return httpx.Response(404, json={"error": "not found"})
+
+    conn = load_connector("loom/selfhosted").instantiate({})
+    conn._http = httpx.Client(  # type: ignore[attr-defined]
+        base_url="http://127.0.0.1:8080",
+        transport=httpx.MockTransport(handler),
+    )
+    try:
+        conn.reset("ns-1")
+        usage = conn.ingest("ns-1", _session("s1"))
+        assert usage.api_calls == 2
+        res = conn.retrieve("ns-1", "What is Ana's dog called?", None, 1000, 10)
+        assert len(res.items) == 1
+        assert "Biscuit" in res.context
+        assert res.items[0].source_turn_ids == ("1",)
+        assert res.items[0].score == pytest.approx(0.85)
+        assert res.usage.api_calls == 1
+        conn.reset("ns-1")
+        empty = conn.retrieve("ns-1", "Biscuit", None, 1000, 10)
+        assert empty.items == []
+    finally:
+        conn.close()
